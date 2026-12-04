@@ -1,0 +1,78 @@
+/* A quiet reading notebook for the same three-dimensional island world. */
+.study-notebook-progress{padding:12px 30px 11px;background:#f3f7e8;border-bottom:1px solid #e0e8d3;flex-shrink:0}
+.study-notebook-progress:empty{display:none}
+.study-progress-row{display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:14px;line-height:1.7;color:#738567;min-width:0}
+.study-progress-row strong{font-size:15px;font-weight:800;color:#4f7b51;white-space:nowrap}
+.study-progress-row>span{min-width:0}
+.study-progress-row>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;flex:1;min-width:0}
+.study-progress-row>div>.progress-track{grid-column:1/-1}
+.study-progress-row button{min-height:34px;font-size:13px;line-height:1.5;padding:7px 12px;border:1px solid #d5e0c4;background:#fffdf1;border-radius:18px;font-weight:700;color:#6f845b;flex-shrink:0}
+.study-progress-row button:hover{background:#e8f0da}
+.study-notebook-progress .progress-track,.study-progress-track{display:block;background:#e0e8d2;height:8px;border-radius:10px;margin:8px 0 0;overflow:hidden;min-width:0}
+.study-notebook-progress .progress-track>span,.study-progress-track>span{display:block;height:100%;background:#84a96b;border-radius:10px;transition:width .3s}
+.study-topics{display:flex;align-items:stretch;gap:9px;flex-wrap:wrap;margin:0 0 22px}
+.study-topics button{font-size:15px;line-height:1.6;font-weight:700;text-align:left;min-height:43px;padding:10px 15px;border:1px solid #d7e2c8;border-radius:16px;background:#f3f7e8;color:#71855f;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.study-topics button:hover{background:#e6efd9;border-color:#b4cc98}
+.study-topics button.active,.study-topics button[aria-pressed=true]{color:#fffbea;background:#5e8c63;border-color:#5e8c63;box-shadow:0 3px 0 #d7e3c6}
+.study-topics button small{display:block;font-size:12px;line-height:1.6;margin-top:3px;opacity:.82}
+.study-topic-intro{padding:20px 22px;background:#edf4df;border:1px solid #d4e1bf;border-radius:19px;margin:0 0 21px;min-width:0;overflow-wrap:anywhere}
+.study-topic-intro h3{font-size:22px;line-height:1.5;font-weight:800;color:#476c49;margin:0 0 9px}
+.study-topic-intro p{font-size:16px;line-height:1.85;color:#738464;margin:8px 0 0;max-width:70ch}
+.study-topic-intro span,.study-topic-intro small{display:block;font-size:13px;line-height:1.7;color:#8a9879;margin-top:8px}
+.study-summary-list{display:grid;gap:15px;min-width:0}
+.study-summary-list>article{padding:23px 25px;background:#fffef9;border:1px solid #dce5ce;border-radius:20px;min-width:0;overflow-wrap:anywhere}
+.study-summary-list>article>span{display:inline-block;font-size:12px;line-height:1.6;color:#8d9c7a;background:#f0f4e3;border-radius:13px;padding:3px 8px;margin-bottom:9px}
+.study-summary-list>article h3,.study-summary-list>article h4{font-size:18px;line-height:1.6;font-weight:800;color:#638054;margin:0 0 12px}
+.study-summary-list>article p{font-size:16px;line-height:1.9;color:#738365;margin:10px 0 0;max-width:74ch}
+.study-summary-list>article>strong,.study-summary-list>article p>strong,.study-summary-en{font:600 18px/1.8 Georgia,"Microsoft JhengHei",serif;color:#4d714e;overflow-wrap:anywhere}
+.study-summary-list>article>strong{display:block;margin:0 0 13px}
+.study-summary-list>article p[lang=en],.study-summary-list>article blockquote{font:18px/1.85 Georgia,"Microsoft JhengHei",serif;color:#55754f;margin:0 0 13px}
+.study-summary-list>article blockquote{border-left:3px solid #cadbb1;background:#f6f8ec;border-radius:0 12px 12px 0;padding:12px 16px}
+.study-summary-list>article strong[lang=zh-Hant]{font:700 16px/1.9 "Trebuchet MS","Microsoft JhengHei",system-ui,sans-serif}
+.study-vocabulary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0}
+.study-word{padding:22px 23px;background:#fffef9;border:1px solid #dce5d0;border-radius:19px;min-width:0;overflow-wrap:anywhere}
+.study-word h3{font:600 23px/1.55 Georgia,"Microsoft JhengHei",serif;color:#466e4d;margin:0 0 8px;overflow-wrap:anywhere}
+.study-word-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.study-word-heading h3{min-width:0}
+.study-word>p{font-size:16px;line-height:1.8;color:#7a8969;margin:8px 0 0}
+.study-word>small,.study-word .study-word-meta{display:block;font-size:13px;line-height:1.7;color:#9aa487;margin:3px 0 10px}
+.study-word .study-usage{background:#f3f6e8;border-left:3px solid #ceddb7;border-radius:0 12px 12px 0;padding:13px 15px;margin:17px 0 0;min-width:0;color:#718363;overflow-wrap:anywhere}
+.study-usage strong,.study-usage>span,.study-usage p[lang=en]{font:17px/1.8 Georgia,"Microsoft JhengHei",serif;color:#56754f;display:block;margin:0}
+.study-usage p{font-size:16px;line-height:1.8;color:#8a9777;margin:7px 0 0}
+.study-usage small{font-size:13px;line-height:1.8;color:#929d80;display:block;margin-top:8px}
+.study-word button{display:inline-flex;align-items:center;gap:7px;min-height:35px;padding:7px 11px;border:1px solid #d9e2cb;background:#f2f6e9;border-radius:12px;font-size:13px;line-height:1.5;font-weight:700;color:#7b8c67;margin-top:16px}
+.study-word button[aria-pressed=true],.study-word button.saved{background:#dfeccc;border-color:#acc68f;color:#557d49}
+.study-word button svg{width:16px;height:16px}
+.study-word .study-word-heading button{margin-top:0;flex-shrink:0}
+.study-actions{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px dashed #dce5ce;padding-top:21px;margin:25px 0 0}
+.study-actions p,.study-actions>span{font-size:14px;line-height:1.8;color:#8a987a;margin:0;max-width:55ch}
+.study-actions button{min-height:45px;line-height:1.6;font-size:15px}
+.study-actions .study-finished{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#6e8b59;background:#edf5df;padding:11px 15px;border-radius:14px}
+.study-bag{display:grid;gap:14px;min-width:0}
+.bag-search{display:block;width:100%;min-height:47px;padding:12px 15px;border:1px solid #d4e0c4;border-radius:14px;background:#fffef9;color:#55714e;font:16px/1.5 "Trebuchet MS","Microsoft JhengHei",system-ui,sans-serif;margin:0 0 20px;min-width:0}
+.study-bag>label{display:block;font-size:14px;line-height:1.7;font-weight:700;color:#788a68;margin:0 0 9px}
+.study-bag input[type=search],.study-bag-search{display:block;width:100%;min-height:47px;padding:12px 15px;border:1px solid #d4e0c4;border-radius:14px;background:#fffef9;color:#55714e;font:16px/1.5 "Trebuchet MS","Microsoft JhengHei",system-ui,sans-serif;margin:0 0 20px;min-width:0}
+.study-bag input::placeholder,.study-bag-search::placeholder{color:#a0ab90}
+.study-bag-results{display:grid;gap:14px;min-width:0}
+.study-bag-results .study-word{padding:21px 23px}
+.study-bag-results .study-word h3{font-size:22px}
+.study-bag-source{display:block;font-size:12px;line-height:1.7;color:#98a482;margin-bottom:7px}
+.study-empty{padding:38px 24px;text-align:center;background:#f6f8ec;border:1px dashed #d9e3ca;border-radius:20px;color:#8a9978}
+.study-empty>svg{height:49px;width:49px;margin-bottom:14px;color:#b3c695}
+.study-empty h3{font-size:22px;line-height:1.5;color:#6e8a5b;margin:8px 0 12px}
+.study-empty p{font-size:16px;line-height:1.9;color:#8c9a7a;max-width:42ch;margin:0 auto}
+.study-source-note{font-size:13px;line-height:1.9;color:#929e81;margin:23px 0 0;max-width:90ch;overflow-wrap:anywhere}
+.study-source-note a{color:#7d9468}
+.study-notebook-progress button:focus-visible,.study-topics button:focus-visible,.study-word button:focus-visible,.study-bag input:focus-visible{outline:3px solid #ae854b;outline-offset:4px}
+.dock-progress{gap:28px}
+.notebook .notebook-tabs{gap:10px}
+.notebook .notebook-tabs button{min-width:145px}
+@media(max-width:700px){.study-vocabulary-grid{grid-template-columns:1fr}.study-topics{gap:8px}.study-topics button{font-size:14px;padding:9px 13px}.study-topic-intro{padding:18px 20px}.study-summary-list>article{padding:21px 22px}}
+@media(max-width:600px){
+ .study-notebook-progress{padding:10px 16px 11px}.study-progress-row{font-size:12px;gap:10px;line-height:1.6}.study-progress-row strong{font-size:13px}.study-progress-row button{font-size:12px;min-height:32px;padding:6px 10px}.study-notebook-progress .progress-track,.study-progress-track{height:7px;margin-top:7px}
+ .study-topics{gap:8px;margin-bottom:18px}.study-topics button{font-size:14px;line-height:1.6;padding:9px 12px;min-height:41px;border-radius:14px}.study-topics button small{font-size:11px}.study-topic-intro{padding:17px 18px;border-radius:17px;margin-bottom:18px}.study-topic-intro h3{font-size:21px;line-height:1.5}.study-topic-intro p{font-size:16px;line-height:1.85}.study-topic-intro span,.study-topic-intro small{font-size:12px}
+ .study-summary-list{gap:13px}.study-summary-list>article{padding:20px 18px;border-radius:17px}.study-summary-list>article>span{font-size:11px}.study-summary-list>article h3,.study-summary-list>article h4{font-size:17px;line-height:1.6}.study-summary-list>article p{font-size:16px;line-height:1.9;margin-top:9px}.study-summary-list>article>strong,.study-summary-list>article p>strong,.study-summary-en{font-size:18px;line-height:1.8}.study-summary-list>article p[lang=en],.study-summary-list>article blockquote{font-size:18px;line-height:1.85}.study-summary-list>article blockquote{padding:12px 14px}
+ .study-vocabulary-grid{gap:13px}.study-word,.study-bag-results .study-word{padding:20px 18px;border-radius:17px}.study-word h3,.study-bag-results .study-word h3{font-size:22px;line-height:1.5}.study-word>p{font-size:16px;line-height:1.85}.study-word>small,.study-word .study-word-meta{font-size:12px}.study-word .study-usage{padding:12px 14px;margin-top:15px}.study-usage strong,.study-usage>span,.study-usage p[lang=en]{font-size:17px;line-height:1.8}.study-usage p{font-size:16px;line-height:1.8}.study-word button{font-size:12px;min-height:35px;padding:7px 10px;margin-top:14px}
+ .study-actions{padding-top:18px;margin-top:22px;gap:12px}.study-actions p,.study-actions>span{font-size:13px;line-height:1.8}.study-actions button{width:100%;font-size:14px;min-height:44px}.study-actions .study-finished{font-size:13px;padding:10px 13px}.study-bag input[type=search],.study-bag-search{font-size:16px;min-height:46px;padding:12px 14px;margin-bottom:17px}.study-empty{padding:31px 20px;border-radius:18px}.study-empty h3{font-size:21px}.study-empty p{font-size:16px;line-height:1.85}.study-source-note{font-size:12px;line-height:1.85;margin-top:21px}.notebook .notebook-tabs{gap:6px}.notebook .notebook-tabs button{min-width:0;flex:1;font-size:14px;padding:10px 11px 12px}.mobile-nav button{font-size:12px;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){.study-notebook-progress .progress-track>span,.study-progress-track>span{transition:none}}

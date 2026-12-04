@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="description" content="和可愛動物一起漫遊八座 3D 學習島，閱讀 115 學測英文文章的中英大意，認識重要單字與片語。">
+ <meta name="theme-color" content="#a4dadd" media="(prefers-color-scheme: light)">
+ <meta name="theme-color" content="#214d43" media="(prefers-color-scheme: dark)">
+ <meta name="color-scheme" content="light">
+ <!-- PWA -->
+ <link rel="manifest" href="manifest.webmanifest">
+ <meta name="mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-status-bar-style" content="default">
+ <meta name="apple-mobile-web-app-title" content="英語森友島">
+ <meta name="application-name" content="英語森友島">
+ <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+ <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+ <!-- Social sharing -->
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="英語森友島｜115 學測探索之旅">
+ <meta property="og:description" content="和可愛動物一起漫遊八座 3D 學習島，閱讀 115 學測英文重點。">
+ <meta property="og:image" content="icons/icon-512.png">
+ <title>英語森友島｜115 學測探索之旅</title>
+ <!-- Start fetching the 3D engine and scripts in parallel with the CSS -->
+ <link rel="modulepreload" href="js/app.js">
+ <link rel="modulepreload" href="js/world.js">
+ <link rel="modulepreload" href="js/content.js">
+ <link rel="modulepreload" href="js/study-data.js">
+ <link rel="modulepreload" href="vendor/three.module.js">
+ <link rel="stylesheet" href="css/style.css">
+ <link rel="stylesheet" href="css/world-ui.css">
+ <link rel="stylesheet" href="css/study.css">
+ <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+ <header class="topbar">
+  <a class="brand" href="./" aria-label="英語森友島首頁"><span class="brand-mark" data-icon="leaf"></span><span>英語森友島<small>English islands · 115 學測</small></span></a>
+  <nav class="main-nav" aria-label="知識漫遊選單"><button data-action="map"><span data-icon="map"></span>群島地圖</button><button data-action="bag"><span data-icon="bag"></span>單字口袋<span class="nav-count" id="bag-count">0</span></button><button data-action="help"><span data-icon="help"></span>使用說明</button></nav>
+  <div class="player-hud"><button class="install-button" id="install-app" type="button" hidden title="安裝到主畫面，離線也能讀"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>安裝</span></button><button class="pause-button" id="pause-game" title="保存目前閱讀位置並暫停"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>暫停</span></button><button class="icon-btn" id="sound" aria-label="開啟海浪音效" aria-pressed="false" data-icon="sound"></button></div>
+ </header>
+ <main id="game">
+  <aside class="travel-journal">
+   <span class="paper-tag">115學測英文・知識漫遊</span>
+   <div class="journey-progress"><div><span>群島閱讀進度</span><strong id="total-progress">0%</strong></div><div class="progress-track"><span id="total-bar"></span></div><small id="journey-hint">和小夥伴一起，讀懂一點英文。</small></div>
+   <nav id="island-selector" class="island-selector" aria-label="選擇大題島嶼"></nav>
+   <div class="guide-note"><span class="note-pin"></span><div id="journal-portrait" class="note-portrait"></div><p>「不用一次全學會，<br>今天也進步一小步！」</p><span class="note-sign">—— 羊駝棉棉</span></div>
+   <span class="save-note"><span data-icon="check"></span>進度自動保存在這台裝置</span>
+  </aside>
+  <section id="world" class="world" aria-label="英文學習群島"><div class="world-loading" id="loading">小島準備中<span>動物朋友正在整理學習行囊…</span></div><div id="island-labels"></div></section>
+  <div class="map-top"><span class="weather"><span data-icon="sun"></span><span id="weather-text">晴天，適合學一點英文</span></span><button id="focus-island" class="focus-chip"><span data-icon="compass"></span><span>近看小島</span></button><button id="day-night" class="icon-btn" aria-label="切換夜間海島" data-icon="moon"></button></div>
+  <div class="map-controls"><button class="icon-btn" id="zoom-in" aria-label="放大地圖">＋</button><button class="icon-btn" id="zoom-out" aria-label="縮小地圖">−</button><button class="icon-btn walk-toggle" id="walk-toggle" type="button" aria-pressed="true" aria-label="暫停動物散步" title="動物散步：開"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="4" ry="3.3"/><circle cx="6.5" cy="10.5" r="1.7"/><circle cx="10" cy="6.8" r="1.7"/><circle cx="14" cy="6.8" r="1.7"/><circle cx="17.5" cy="10.5" r="1.7"/></svg></button><button class="icon-btn" id="reset-view" aria-label="回到初始視角" data-icon="compass"></button></div>
+  <div class="map-tip"><span data-icon="hand"></span>拖曳轉一轉 · 滾輪拉近 · 點動物聊聊</div>
+  <button class="world-buddy" id="talk-companion"><span class="world-buddy-portrait" id="world-buddy-portrait"></span><span><small id="world-buddy-name"></small><strong>和小夥伴讀重點</strong></span></button>
+  <section class="expedition-dock" aria-label="目前選擇的學習島">
+   <div class="dock-island"><div class="dock-portrait" id="dock-portrait"></div><div><span class="dock-eyebrow" id="dock-range">第 1–10 題 · 詞彙題</span><h2 id="dock-name">詞彙牧場</h2><p id="dock-description">和羊駝棉棉一起蒐集單字。</p></div></div>
+   <div class="dock-progress"><span><b id="dock-topics">0</b>篇主題</span><span><b id="dock-words">0</b>個單字片語</span></div>
+   <button class="primary embark" id="embark"><span data-icon="sailboat"></span>閱讀本島重點</button>
+   <nav class="mobile-nav" aria-label="知識漫遊選單"><button data-action="map"><span data-icon="map"></span>群島地圖</button><button data-action="bag"><span data-icon="bag"></span>單字口袋</button><button data-action="help"><span data-icon="help"></span>使用說明</button></nav>
+  </section>
+ </main>
+ <dialog id="notebook" class="notebook" aria-labelledby="notebook-title"><div class="notebook-header"><div class="modal-portrait" id="modal-portrait"></div><div class="buddy-content"><span id="notebook-kicker"></span><h2 id="notebook-title"></h2><p id="notebook-greeting" role="status" aria-live="polite" aria-atomic="true"></p></div><button class="close-btn" id="close-notebook" aria-label="離開小島">×</button></div><nav class="notebook-tabs" aria-label="本島閱讀內容"><button data-tab="summary" class="active">文章大意<span id="summary-count">0</span></button><button data-tab="vocabulary">單字片語<span id="vocabulary-count">0</span></button></nav><div id="notebook-progress" class="study-notebook-progress"></div><div id="notebook-body" class="notebook-body"></div></dialog>
+ <dialog id="utility" class="utility" aria-labelledby="utility-title"><header><div><span class="utility-kicker" id="utility-kicker"></span><h2 id="utility-title"></h2></div><button class="close-btn" id="close-utility" aria-label="關閉視窗">×</button></header><div class="utility-body" id="utility-body"></div></dialog>
+ <dialog id="pause-dialog" class="pause-dialog" aria-labelledby="pause-title"><div id="pause-portrait" class="pause-portrait"></div><span class="pause-tag">小夥伴幫你顧好行囊</span><h2 id="pause-title">先休息一下吧</h2><p id="pause-message">你學到的位置已經好好收起來。準備好了，我們再一起出發。</p><div id="pause-summary" class="pause-summary"></div><button id="resume-game" class="primary" type="button">繼續旅程</button><span class="session-saved">進度保存在這台裝置</span></dialog>
+ <div id="toast" class="toast" role="status" aria-live="polite"></div>
+ <div id="offline-badge" class="offline-badge" role="status" hidden>離線模式：已保存的內容仍可閱讀</div>
+ <noscript><p class="noscript">這個網站需要開啟 JavaScript 才能顯示 3D 小島。</p></noscript>
+ <script type="module" src="js/app.js"></script>
+ <script type="module" src="js/pwa.js"></script>
+ <script type="module" src="js/speech.js"></script>
+</body>
+</html>

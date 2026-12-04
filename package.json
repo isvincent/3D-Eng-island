@@ -1,0 +1,11 @@
+{
+  "name": "english-islands-115",
+  "version": "3.2.0",
+  "private": true,
+  "description": "英語森友島：115 學測英文 3D 島嶼漫遊學習網站（RWD + PWA）",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check js/app.js && node --check js/world.js && node --check js/content.js && node --check js/study-data.js && node --check js/pwa.js && node --check js/speech.js && node --check sw.js"
+  }
+}
